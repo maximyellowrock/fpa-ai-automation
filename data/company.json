@@ -1,0 +1,14 @@
+{
+  "name": "Thameside Catering Supplies Ltd",
+  "city": "London",
+  "country": "UK",
+  "currency": "GBP",
+  "vat_number": "GB 000 0000 00 (fictional)",
+  "business": "Wholesale food ingredients and packaging for cafes and restaurants",
+  "as_of_date": "2026-11-30",
+  "bank": "Fictional Bank plc, business current account",
+  "opening_bank_balance_2026_11_01": 52800.0,
+  "ap_approval_threshold_gbp": 5000,
+  "payroll_monthly_gbp": 14200,
+  "note": "All data is synthetic. Any match with a real business is a coincidence."
+}

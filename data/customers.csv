@@ -1,0 +1,16 @@
+customer_id,customer_name,contact_name,email,city,payment_terms_days,credit_limit_gbp
+C001,Brick Lane Bakehouse,Sana Malik,accounts@bricklanebakehouse.example,London,30,13000
+C002,The Copper Kettle Cafe,Tom Hughes,accounts@thecopperkettlecafe.example,London,30,5000
+C003,Riverside Bistro,Elena Rossi,accounts@riversidebistro.example,Kingston,30,14500
+C004,Green Leaf Kitchen,Priya Shah,accounts@greenleafkitchen.example,London,30,8000
+C005,Harbour Fish Bar,Gary Wills,accounts@harbourfishbar.example,Southend-on-Sea,30,8000
+C006,Little Italy Pizzeria,Marco Bianchi,accounts@littleitalypizzeria.example,London,30,14500
+C007,Northside Coffee Co,Jade Clarke,accounts@northsidecoffeeco.example,Watford,30,6500
+C008,Spice Route Restaurant,Imran Ahmed,accounts@spicerouterestaurant.example,Croydon,60,24000
+C009,Old Town Tea Rooms,Margaret Lee,accounts@oldtowntearooms.example,St Albans,30,5000
+C010,Urban Burger Bar,Leon Grant,accounts@urbanburgerbar.example,London,30,13000
+C011,Sunrise Breakfast Club,Chloe Evans,accounts@sunrisebreakfastclub.example,Romford,30,8000
+C012,Blue Door Deli,Hannah Price,accounts@bluedoordeli.example,Richmond,30,6500
+C013,Station Road Sandwiches,Ali Demir,accounts@stationroadsandwiches.example,Ilford,30,5500
+C014,Meadow Farm Shop Cafe,Robert Fox,accounts@meadowfarmshopcafe.example,Chelmsford,60,16000
+C015,City Office Canteens Ltd,Natalie Brooks,accounts@cityofficecanteensltd.example,London,60,32000

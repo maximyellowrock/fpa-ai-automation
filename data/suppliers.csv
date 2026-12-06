@@ -1,0 +1,12 @@
+supplier_id,supplier_name,expense_category,payment_terms_days,email
+S001,Thames Valley Flour Mills,Cost of sales - stock,30,billing@thamesvalleyflourmills.example
+S002,Kent Dairy Co-op,Cost of sales - stock,14,billing@kentdairycoop.example
+S003,GreenPack Packaging Ltd,Cost of sales - stock,30,billing@greenpackpackagingltd.example
+S004,Mediterranean Foods Import,Cost of sales - stock,45,billing@mediterraneanfoodsimport.example
+S005,Fresh Fields Produce,Cost of sales - stock,14,billing@freshfieldsproduce.example
+S006,Docklands Property Ltd,Rent,0,billing@docklandspropertyltd.example
+S007,PowerGrid Energy,Utilities,14,billing@powergridenergy.example
+S008,SwiftVan Fuel Cards,Delivery & fuel,30,billing@swiftvanfuelcards.example
+S009,CloudBooks Software,Software,0,billing@cloudbookssoftware.example
+S010,Shield Business Insurance,Insurance,30,billing@shieldbusinessinsurance.example
+S011,LocalReach Marketing,Marketing,30,billing@localreachmarketing.example

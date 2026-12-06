@@ -1,0 +1,16 @@
+customer_id,Not due,1-30,31-60,61-90,90+,total_gbp,customer_name,credit_limit_gbp,over_credit_limit
+C001,7480.08,0.0,0.0,0.0,0.0,7480.08,Brick Lane Bakehouse,13000,False
+C002,2011.3,0.0,0.0,0.0,0.0,2011.3,The Copper Kettle Cafe,5000,False
+C003,8773.55,0.0,0.0,0.0,0.0,8773.55,Riverside Bistro,14500,False
+C004,2940.23,1510.19,0.0,0.0,0.0,4450.42,Green Leaf Kitchen,8000,False
+C005,3858.72,1108.11,0.0,0.0,0.0,4966.83,Harbour Fish Bar,8000,False
+C006,10080.18,0.0,0.0,0.0,0.0,10080.18,Little Italy Pizzeria,14500,False
+C007,2937.08,0.0,0.0,0.0,0.0,2937.08,Northside Coffee Co,6500,False
+C008,18387.06,5256.99,0.0,0.0,0.0,23644.05,Spice Route Restaurant,24000,False
+C009,1532.49,1844.16,1805.32,0.0,0.0,5181.97,Old Town Tea Rooms,5000,True
+C010,6968.44,0.0,0.0,0.0,0.0,6968.44,Urban Burger Bar,13000,False
+C011,3180.65,2631.89,0.0,1402.04,0.0,7214.58,Sunrise Breakfast Club,8000,False
+C012,3120.17,0.0,0.0,0.0,0.0,3120.17,Blue Door Deli,6500,False
+C013,1712.36,2269.62,877.49,0.0,1013.23,5872.7,Station Road Sandwiches,5500,True
+C014,10599.03,0.0,0.0,0.0,0.0,10599.03,Meadow Farm Shop Cafe,16000,False
+C015,25618.2,0.0,0.0,0.0,0.0,25618.2,City Office Canteens Ltd,32000,False

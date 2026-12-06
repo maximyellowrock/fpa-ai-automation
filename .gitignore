@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+*token*.txt
+*secret*.txt
+*oauth*.txt
+.DS_Store

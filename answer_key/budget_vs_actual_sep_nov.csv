@@ -1,0 +1,35 @@
+month,account,budget_gbp,actual_gbp,no_budget,no_actual,variance_gbp,variance_pct,favourable
+2026-09,Bank charges,-25.0,-21.4,False,False,3.6,14.4,True
+2026-09,Cost of sales - stock,-45140.0,-48173.09,False,False,-3033.09,-6.7,False
+2026-09,Delivery & fuel,-1450.0,-1316.29,False,False,133.71,9.2,True
+2026-09,Insurance,-310.0,-310.0,False,False,0.0,0.0,True
+2026-09,Marketing,-600.0,-1042.18,False,False,-442.18,-73.7,False
+2026-09,Payroll taxes,-3650.0,-3650.0,False,False,0.0,0.0,True
+2026-09,Rent,-4500.0,-4500.0,False,False,0.0,0.0,True
+2026-09,Revenue,74000.0,77902.56,False,False,3902.56,5.3,True
+2026-09,Software,-189.0,-189.0,False,False,0.0,0.0,True
+2026-09,Utilities,-950.0,-835.18,False,False,114.82,12.1,True
+2026-09,Wages,-14200.0,-14200.0,False,False,0.0,0.0,True
+2026-10,Bank charges,-25.0,-24.1,False,False,0.9,3.6,True
+2026-10,Cost of sales - stock,-46494.2,-45836.21,False,False,657.99,1.4,True
+2026-10,Delivery & fuel,-1450.0,-1449.85,False,False,0.15,0.0,True
+2026-10,Insurance,-310.0,-310.0,False,False,0.0,0.0,True
+2026-10,Marketing,-600.0,0.0,False,True,600.0,100.0,True
+2026-10,Payroll taxes,-3650.0,-3650.0,False,False,0.0,0.0,True
+2026-10,Rent,-4500.0,-4500.0,False,False,0.0,0.0,True
+2026-10,Revenue,76220.0,75315.65,False,False,-904.35,-1.2,False
+2026-10,Software,-189.0,-189.0,False,False,0.0,0.0,True
+2026-10,Utilities,-950.0,-834.95,False,False,115.05,12.1,True
+2026-10,Wages,-14200.0,-14200.0,False,False,0.0,0.0,True
+2026-11,Bank charges,-25.0,-29.9,False,False,-4.9,-19.6,False
+2026-11,Cost of sales - stock,-47848.4,-47987.49,False,False,-139.09,-0.3,False
+2026-11,Delivery & fuel,-1450.0,-1455.27,False,False,-5.27,-0.4,False
+2026-11,Insurance,-310.0,-310.0,False,False,0.0,0.0,True
+2026-11,Interest income,0.0,3.12,True,False,3.12,,True
+2026-11,Marketing,-600.0,-957.32,False,False,-357.32,-59.6,False
+2026-11,Payroll taxes,-3650.0,-3650.0,False,False,0.0,0.0,True
+2026-11,Rent,-4500.0,-4500.0,False,False,0.0,0.0,True
+2026-11,Revenue,78440.0,78179.4,False,False,-260.6,-0.3,False
+2026-11,Software,-189.0,-189.0,False,False,0.0,0.0,True
+2026-11,Utilities,-950.0,-1009.91,False,False,-59.91,-6.3,False
+2026-11,Wages,-14200.0,-14200.0,False,False,0.0,0.0,True

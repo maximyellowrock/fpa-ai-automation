@@ -1,0 +1,8 @@
+item,reference,cash_book_gbp,bank_gbp,adjust,adjustment_gbp,explanation
+Transposition error in cash book,INV-1045,2131.59,1231.59,cash book,-900.0,Receipt typed with two digits swapped. The bank amount is correct.
+Deposit in transit,INV-1085,1134.83,0.0,bank,1134.83,"Recorded on 30 Nov, cleared by the bank on 2 Dec. Timing difference only."
+Unpresented payment,HMRC-PAYE-OCT,-3650.0,0.0,bank,-3650.0,"Payment made on 30 Nov, shown by the bank on 1 Dec. Timing difference only."
+Bank charges,-,0.0,-29.9,cash book,-29.9,Monthly fee and payment charges taken by the bank. Not yet recorded.
+Interest received,-,0.0,3.12,cash book,3.12,Interest paid by the bank. Not yet recorded.
+Unidentified receipt,-,0.0,450.0,cash book,450.0,Money received with no invoice reference. Record in suspense and investigate.
+Duplicate direct debit,BILL-0048,0.0,-226.8,cash book,-226.8,Supplier collected the same bill twice. Record it and ask for a refund.

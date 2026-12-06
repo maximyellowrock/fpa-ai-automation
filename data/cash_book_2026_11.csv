@@ -1,0 +1,48 @@
+entry_id,date,type,reference,counterparty,category,amount_gbp
+CB-0001,2026-11-01,payment,BILL-0042,Kent Dairy Co-op,Supplier payment,-4192.04
+CB-0002,2026-11-01,payment,BILL-0047,Docklands Property Ltd,Supplier payment,-5400.0
+CB-0003,2026-11-01,receipt,INV-1051,Northside Coffee Co,Customer receipt,1968.77
+CB-0004,2026-11-02,payment,BILL-0033,Thames Valley Flour Mills,Supplier payment,-5450.36
+CB-0005,2026-11-03,payment,BILL-0027,Mediterranean Foods Import,Supplier payment,-4683.22
+CB-0006,2026-11-03,payment,BILL-0048,CloudBooks Software,Supplier payment,-226.8
+CB-0007,2026-11-10,receipt,INV-1034,City Office Canteens Ltd,Customer receipt,7717.53
+CB-0008,2026-11-03,receipt,INV-1045,Harbour Fish Bar,Customer receipt,2131.59
+CB-0009,2026-11-03,receipt,INV-1069,Brick Lane Bakehouse,Customer receipt,2001.84
+CB-0010,2026-11-03,receipt,INV-1081,Little Italy Pizzeria,Customer receipt,3117.73
+CB-0011,2026-11-04,receipt,INV-1074,Riverside Bistro,Customer receipt,4338.48
+CB-0012,2026-11-06,payment,BILL-0038,GreenPack Packaging Ltd,Supplier payment,-7504.5
+CB-0013,2026-11-06,receipt,INV-1072,The Copper Kettle Cafe,Customer receipt,917.54
+CB-0014,2026-11-09,payment,BILL-0040,Shield Business Insurance,Supplier payment,-310.0
+CB-0015,2026-11-10,receipt,INV-1067,City Office Canteens Ltd,Customer receipt,5724.11
+CB-0016,2026-11-10,receipt,INV-1090,Urban Burger Bar,Customer receipt,2359.99
+CB-0017,2026-11-14,receipt,INV-1030,Station Road Sandwiches,Customer receipt,698.76
+CB-0018,2026-11-14,receipt,INV-1052,Spice Route Restaurant,Customer receipt,4846.73
+CB-0019,2026-11-14,receipt,INV-1073,The Copper Kettle Cafe,Customer receipt,945.25
+CB-0020,2026-11-16,receipt,INV-1070,Brick Lane Bakehouse,Customer receipt,2894.38
+CB-0021,2026-11-17,payment,BILL-0034,Mediterranean Foods Import,Supplier payment,-4119.21
+CB-0022,2026-11-17,payment,BILL-0043,GreenPack Packaging Ltd,Supplier payment,-6823.07
+CB-0023,2026-11-17,receipt,INV-1077,Green Leaf Kitchen,Customer receipt,1000.0
+CB-0024,2026-11-17,receipt,INV-1095,Blue Door Deli,Customer receipt,2120.54
+CB-0025,2026-11-18,payment,BILL-0050,Kent Dairy Co-op,Supplier payment,-4828.96
+CB-0026,2026-11-18,receipt,INV-1082,Little Italy Pizzeria,Customer receipt,2749.39
+CB-0027,2026-11-18,receipt,INV-1091,Urban Burger Bar,Customer receipt,1852.22
+CB-0028,2026-11-18,receipt,INV-1096,Blue Door Deli,Customer receipt,1514.34
+CB-0029,2026-11-19,payment,BILL-0045,Thames Valley Flour Mills,Supplier payment,-5096.73
+CB-0030,2026-11-19,payment,BILL-0052,PowerGrid Energy,Supplier payment,-1211.89
+CB-0031,2026-11-19,receipt,INV-1075,Riverside Bistro,Customer receipt,3417.31
+CB-0032,2026-11-20,receipt,INV-1065,Meadow Farm Shop Cafe,Customer receipt,2918.36
+CB-0033,2026-11-20,receipt,INV-1084,Northside Coffee Co,Customer receipt,1133.77
+CB-0034,2026-11-22,receipt,INV-1046,Harbour Fish Bar,Customer receipt,1580.42
+CB-0035,2026-11-23,payment,BILL-0054,Fresh Fields Produce,Supplier payment,-3728.89
+CB-0036,2026-11-23,receipt,INV-1066,Meadow Farm Shop Cafe,Customer receipt,3446.08
+CB-0037,2026-11-24,receipt,INV-1071,Brick Lane Bakehouse,Customer receipt,2605.9
+CB-0038,2026-11-24,receipt,INV-1076,Riverside Bistro,Customer receipt,3457.71
+CB-0039,2026-11-25,payment,PAYROLL-NOV,Staff payroll,Wages,-14200.0
+CB-0040,2026-11-27,payment,BILL-0046,SwiftVan Fuel Cards,Supplier payment,-1739.82
+CB-0041,2026-11-27,receipt,INV-1063,Station Road Sandwiches,Customer receipt,1149.35
+CB-0042,2026-11-27,receipt,INV-1068,City Office Canteens Ltd,Customer receipt,8618.89
+CB-0043,2026-11-29,receipt,INV-1079,Harbour Fish Bar,Customer receipt,1317.71
+CB-0044,2026-11-29,receipt,INV-1092,Urban Burger Bar,Customer receipt,2707.07
+CB-0045,2026-11-30,payment,HMRC-PAYE-OCT,HMRC PAYE/NIC,Payroll taxes,-3650.0
+CB-0046,2026-11-30,receipt,INV-1083,Little Italy Pizzeria,Customer receipt,2300.26
+CB-0047,2026-11-30,receipt,INV-1085,Northside Coffee Co,Customer receipt,1134.83

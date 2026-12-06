@@ -1,0 +1,50 @@
+{
+  "as_of_date": "2026-11-30",
+  "revenue_nov_gbp": 78179.4,
+  "revenue_growth_vs_oct_pct": 3.8,
+  "gross_profit_nov_gbp": 30191.91,
+  "gross_margin_nov_pct": 38.6,
+  "operating_expenses_nov_gbp": 26301.4,
+  "operating_profit_nov_gbp": 3890.51,
+  "ar_outstanding_gbp": 128918.58,
+  "ar_overdue_gbp": 19719.04,
+  "ar_90_plus_gbp": 1013.23,
+  "customers_over_credit_limit": [
+    "Old Town Tea Rooms",
+    "Station Road Sandwiches"
+  ],
+  "dso_days": 47.3,
+  "dso_method": "AR outstanding (gross) / gross sales 1 Sep - 30 Nov x 91 days",
+  "ap_outstanding_gbp": 49025.9,
+  "dpo_days": 25.1,
+  "dpo_method": "AP outstanding (gross) / gross supplier bills 1 Sep - 30 Nov x 91 days",
+  "reconciled_cash_gbp": 63617.78,
+  "bank_reconciling_items": 7,
+  "unidentified_receipts_gbp": 450.0,
+  "forecast_min_closing_cash_gbp": 16760.85,
+  "forecast_min_week": 8,
+  "forecast_weeks_below_buffer": 2,
+  "ap_inbox_received": 6,
+  "ap_inbox_flags": {
+    "needs_approval_over_5000": 1,
+    "possible_duplicate": 1,
+    "vat_or_total_mismatch": 1,
+    "new_supplier_not_in_master_data": 1,
+    "due_date_missing_use_terms": 1,
+    "scanned_image_no_text_layer": 1
+  },
+  "largest_unfavourable_variances_nov": [
+    {
+      "account": "Marketing",
+      "variance_gbp": -357.32
+    },
+    {
+      "account": "Revenue",
+      "variance_gbp": -260.6
+    },
+    {
+      "account": "Cost of sales - stock",
+      "variance_gbp": -139.09
+    }
+  ]
+}

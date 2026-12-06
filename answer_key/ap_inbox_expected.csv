@@ -1,0 +1,7 @@
+file,supplier_name,supplier_invoice_ref,invoice_date,due_date,net_gbp,vat_gbp,gross_gbp,expected_flags
+tvfm_inv_88213_scan.pdf,Thames Valley Flour Mills,001-88213,2026-11-26,2026-12-26,2458.0,0.0,2458.0,scanned_image_no_text_layer
+greenpack_GP-55120.pdf,GreenPack Packaging Ltd,003-55120,2026-11-27,2026-12-27,4500.0,900.0,5400.0,needs_approval_over_5000
+kentdairy_30112026.pdf,Kent Dairy Co-op,002-61904,2026-11-30,2026-12-14,1116.8,0.0,1116.8,due_date_missing_use_terms
+medfoods_duplicate.pdf,Mediterranean Foods Import,004-49651,2026-10-18,2026-12-02,4074.65,0.0,4074.65,possible_duplicate
+powergrid_dec_bill.pdf,PowerGrid Energy,007-40117,2026-11-28,2026-12-12,1012.4,202.48,1241.88,vat_or_total_mismatch
+quickfix_job_7731.pdf,QuickFix Refrigeration Services,QF-7731,2026-11-29,2026-12-06,640.0,128.0,768.0,new_supplier_not_in_master_data

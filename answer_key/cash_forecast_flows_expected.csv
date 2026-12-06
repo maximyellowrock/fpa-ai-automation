@@ -1,0 +1,212 @@
+date,category,amount_gbp,reference,week
+2026-12-01,Overheads,-5400.0,"Rent (Docklands Property Ltd, direct debit)",1
+2026-12-02,AP payments - open bills,-4074.65,BILL-0044,1
+2026-12-02,AR collections - open invoices,1387.77,INV-1093,1
+2026-12-02,AR collections - open invoices,1310.19,INV-1078,1
+2026-12-03,AR collections - open invoices,914.75,INV-1055,1
+2026-12-03,Overheads,-226.8,"Software (CloudBooks, direct debit)",1
+2026-12-04,AP payments - open bills,-5533.15,BILL-0049,1
+2026-12-04,AP payments - open bills,-4115.46,BILL-0059,1
+2026-12-04,AR collections - open invoices,1108.11,INV-1080,1
+2026-12-05,AR collections - open invoices,951.52,INV-1106,1
+2026-12-06,AP payments - inbox bills,-768.0,QF-7731,1
+2026-12-06,AR collections - open invoices,2701.82,INV-1104,1
+2026-12-07,AP payments - open bills,-4570.1,BILL-0061,1
+2026-12-07,VAT,-2202.84,VAT return Aug-Oct,1
+2026-12-08,AR collections - open invoices,1402.04,INV-1025,2
+2026-12-08,AR collections - open invoices,890.57,INV-1054,2
+2026-12-08,AR collections - open invoices,5256.99,INV-1053,2
+2026-12-08,AR collections - open invoices,200.0,INV-1077,2
+2026-12-08,AR collections - open invoices,1990.49,INV-1103,2
+2026-12-08,AR collections - open invoices,1284.41,INV-1129,2
+2026-12-09,AP payments - open bills,-7058.32,BILL-0053,2
+2026-12-09,AR collections - open invoices,2206.16,INV-1124,2
+2026-12-09,AR collections - open invoices,3506.13,INV-1108,2
+2026-12-10,AP payments - open bills,-310.0,BILL-0055,2
+2026-12-10,AR collections - open invoices,1244.12,INV-1094,2
+2026-12-10,Other,226.8,Duplicate direct debit refund,2
+2026-12-11,AR collections - open invoices,4370.65,INV-1101,2
+2026-12-11,AR collections - open invoices,4468.39,INV-1086,2
+2026-12-12,AP payments - inbox bills,-1214.88,007-40117,2
+2026-12-12,AR collections - open invoices,877.49,INV-1064,2
+2026-12-13,AR collections - open invoices,1039.29,INV-1118,2
+2026-12-14,AP payments - inbox bills,-1116.8,002-61904,2
+2026-12-14,AP payments - open bills,-6840.73,BILL-0056,2
+2026-12-15,AP payments - open bills,-1148.78,BILL-0057,3
+2026-12-15,AR collections - open invoices,3317.89,INV-1115,3
+2026-12-16,AR collections - open invoices,2008.23,INV-1125,3
+2026-12-16,AR collections - open invoices,2545.33,INV-1109,3
+2026-12-17,AR collections - open invoices,1428.97,INV-1127,3
+2026-12-17,AR collections - open invoices,3130.56,INV-1116,3
+2026-12-17,AR collections - open invoices,2787.77,INV-1105,3
+2026-12-18,AR collections - open invoices,3631.73,INV-1117,3
+2026-12-19,AR collections - open invoices,6577.63,INV-1102,3
+2026-12-19,AR collections - open invoices,2403.24,INV-1099,3
+2026-12-20,AP payments - open bills,-4548.8,BILL-0051,3
+2026-12-21,AP payments - open bills,-5336.85,BILL-0060,3
+2026-12-21,AR collections - open invoices,2569.51,INV-1100,3
+2026-12-22,AR collections - open invoices,4733.1,INV-1087,4
+2026-12-22,AR collections - open invoices,2722.09,INV-1110,4
+2026-12-22,Payroll & taxes,-3650.0,HMRC PAYE/NIC,4
+2026-12-25,AR collections - open invoices,779.42,INV-1088,4
+2026-12-25,Payroll & taxes,-14200.0,Payroll,4
+2026-12-26,AP payments - inbox bills,-2458.0,001-88213,4
+2026-12-26,AR collections - open invoices,1835.76,INV-1130,4
+2026-12-27,AP payments - inbox bills,-5400.0,003-55120,4
+2026-12-28,AP payments - new purchases,-1764.97,,4
+2026-12-28,AP payments - open bills,-1746.32,BILL-0062,4
+2026-12-28,AR collections - open invoices,1537.98,INV-1111,4
+2026-12-28,Overheads,-25.0,Bank charges,4
+2026-12-29,AP payments - new purchases,-1764.97,,5
+2026-12-29,AR collections - open invoices,2754.05,INV-1126,5
+2026-12-30,AP payments - new purchases,-1764.97,,5
+2026-12-30,AR collections - open invoices,1897.79,INV-1119,5
+2026-12-31,AP payments - new purchases,-1764.97,,5
+2026-12-31,AR collections - open invoices,1751.68,INV-1128,5
+2026-12-31,AR collections - open invoices,1402.25,INV-1112,5
+2026-12-31,AR collections - open invoices,1059.78,INV-1107,5
+2027-01-01,AP payments - new purchases,-1764.97,,5
+2027-01-01,AR collections - open invoices,1167.71,INV-1097,5
+2027-01-01,Overheads,-5400.0,"Rent (Docklands Property Ltd, direct debit)",5
+2027-01-01,Tax & one-off,-21400.0,"Corporation tax, year to 31 Mar 2026",5
+2027-01-02,AP payments - new purchases,-1764.97,,5
+2027-01-03,AP payments - new purchases,-1764.97,,5
+2027-01-03,Overheads,-226.8,"Software (CloudBooks, direct debit)",5
+2027-01-04,AP payments - new purchases,-1764.97,,5
+2027-01-04,AP payments - open bills,-3742.74,BILL-0058,5
+2027-01-04,AR collections - open invoices,1101.91,INV-1098,5
+2027-01-04,AR collections - open invoices,1811.26,INV-1113,5
+2027-01-05,AP payments - new purchases,-1764.97,,6
+2027-01-05,AR collections - open invoices,1064.74,INV-1089,6
+2027-01-06,AP payments - new purchases,-1764.97,,6
+2027-01-07,AP payments - new purchases,-1764.97,,6
+2027-01-08,AP payments - new purchases,-1764.97,,6
+2027-01-09,AP payments - new purchases,-1764.97,,6
+2027-01-09,AR collections - open invoices,9234.88,INV-1135,6
+2027-01-09,Overheads,-310.0,Insurance (Shield Business Insurance),6
+2027-01-10,AP payments - new purchases,-1764.97,,6
+2027-01-11,AP payments - new purchases,-1764.97,,6
+2027-01-11,AR collections - open invoices,2593.65,INV-1133,6
+2027-01-11,AR collections - open invoices,2047.46,INV-1114,6
+2027-01-12,AP payments - new purchases,-1764.97,,7
+2027-01-13,AP payments - new purchases,-1764.97,,7
+2027-01-13,AR collections - new sales,2964.77,,7
+2027-01-14,AP payments - new purchases,-1764.97,,7
+2027-01-14,AR collections - new sales,2964.77,,7
+2027-01-14,Overheads,-720.0,Marketing (LocalReach),7
+2027-01-15,AP payments - new purchases,-1764.97,,7
+2027-01-15,AR collections - new sales,2964.77,,7
+2027-01-15,Tax & one-off,-15000.0,Delivery van deposit (approved by the director),7
+2027-01-16,AP payments - new purchases,-1764.97,,7
+2027-01-16,AR collections - new sales,2964.77,,7
+2027-01-17,AP payments - new purchases,-1764.97,,7
+2027-01-17,AR collections - new sales,2964.77,,7
+2027-01-18,AP payments - new purchases,-1764.97,,7
+2027-01-18,AR collections - new sales,2964.77,,7
+2027-01-19,AP payments - new purchases,-1764.97,,8
+2027-01-19,AR collections - new sales,2964.77,,8
+2027-01-19,Overheads,-1180.0,Utilities (PowerGrid Energy),8
+2027-01-20,AP payments - new purchases,-1764.97,,8
+2027-01-20,AR collections - new sales,2964.77,,8
+2027-01-21,AP payments - new purchases,-1764.97,,8
+2027-01-21,AR collections - new sales,2964.77,,8
+2027-01-21,AR collections - open invoices,5435.04,INV-1136,8
+2027-01-22,AP payments - new purchases,-1764.97,,8
+2027-01-22,AR collections - new sales,2964.77,,8
+2027-01-22,Payroll & taxes,-3650.0,HMRC PAYE/NIC,8
+2027-01-23,AP payments - new purchases,-1764.97,,8
+2027-01-23,AR collections - new sales,2964.77,,8
+2027-01-24,AP payments - new purchases,-1764.97,,8
+2027-01-24,AR collections - new sales,2964.77,,8
+2027-01-24,AR collections - open invoices,891.11,INV-1122,8
+2027-01-25,AP payments - new purchases,-1764.97,,8
+2027-01-25,AR collections - new sales,2964.77,,8
+2027-01-25,Payroll & taxes,-14200.0,Payroll,8
+2027-01-26,AP payments - new purchases,-1764.97,,9
+2027-01-26,AR collections - new sales,2964.77,,9
+2027-01-27,AP payments - new purchases,-1764.97,,9
+2027-01-27,AR collections - new sales,2964.77,,9
+2027-01-27,AR collections - open invoices,641.38,INV-1123,9
+2027-01-27,Overheads,-1800.0,Delivery & fuel (SwiftVan),9
+2027-01-28,AP payments - new purchases,-1304.55,,9
+2027-01-28,AR collections - new sales,2964.77,,9
+2027-01-28,Overheads,-25.0,Bank charges,9
+2027-01-29,AP payments - new purchases,-1304.55,,9
+2027-01-29,AR collections - new sales,2964.77,,9
+2027-01-29,AR collections - open invoices,4258.2,INV-1120,9
+2027-01-30,AP payments - new purchases,-1304.55,,9
+2027-01-30,AR collections - new sales,2964.77,,9
+2027-01-30,AR collections - open invoices,912.43,INV-1131,9
+2027-01-31,AP payments - new purchases,-1304.55,,9
+2027-01-31,AR collections - new sales,2964.77,,9
+2027-01-31,AR collections - open invoices,4927.37,INV-1121,9
+2027-02-01,AP payments - new purchases,-1304.55,,9
+2027-02-01,AR collections - new sales,2964.77,,9
+2027-02-01,AR collections - open invoices,3032.63,INV-1134,9
+2027-02-01,Overheads,-5400.0,"Rent (Docklands Property Ltd, direct debit)",9
+2027-02-02,AP payments - new purchases,-1304.55,,10
+2027-02-02,AR collections - new sales,2964.77,,10
+2027-02-03,AP payments - new purchases,-1304.55,,10
+2027-02-03,AR collections - new sales,2964.77,,10
+2027-02-03,Overheads,-226.8,"Software (CloudBooks, direct debit)",10
+2027-02-04,AP payments - new purchases,-1304.55,,10
+2027-02-04,AR collections - new sales,2964.77,,10
+2027-02-05,AP payments - new purchases,-1304.55,,10
+2027-02-05,AR collections - new sales,2964.77,,10
+2027-02-06,AP payments - new purchases,-1304.55,,10
+2027-02-06,AR collections - new sales,2964.77,,10
+2027-02-07,AP payments - new purchases,-1304.55,,10
+2027-02-07,AR collections - new sales,2964.77,,10
+2027-02-08,AP payments - new purchases,-1304.55,,10
+2027-02-08,AR collections - new sales,2964.77,,10
+2027-02-09,AP payments - new purchases,-1304.55,,11
+2027-02-09,AR collections - new sales,2964.77,,11
+2027-02-09,Overheads,-310.0,Insurance (Shield Business Insurance),11
+2027-02-10,AP payments - new purchases,-1304.55,,11
+2027-02-10,AR collections - new sales,2964.77,,11
+2027-02-11,AP payments - new purchases,-1304.55,,11
+2027-02-11,AR collections - new sales,2964.77,,11
+2027-02-12,AP payments - new purchases,-1304.55,,11
+2027-02-12,AR collections - new sales,2964.77,,11
+2027-02-13,AP payments - new purchases,-1304.55,,11
+2027-02-13,AR collections - new sales,2191.35,,11
+2027-02-14,AP payments - new purchases,-1304.55,,11
+2027-02-14,AR collections - new sales,2191.35,,11
+2027-02-14,Overheads,-720.0,Marketing (LocalReach),11
+2027-02-15,AP payments - new purchases,-1304.55,,11
+2027-02-15,AR collections - new sales,2191.35,,11
+2027-02-16,AP payments - new purchases,-1304.55,,12
+2027-02-16,AR collections - new sales,2191.35,,12
+2027-02-17,AP payments - new purchases,-1304.55,,12
+2027-02-17,AR collections - new sales,2191.35,,12
+2027-02-18,AP payments - new purchases,-1304.55,,12
+2027-02-18,AR collections - new sales,2191.35,,12
+2027-02-19,AP payments - new purchases,-1304.55,,12
+2027-02-19,AR collections - new sales,2191.35,,12
+2027-02-19,AR collections - open invoices,799.93,INV-1132,12
+2027-02-19,Overheads,-1180.0,Utilities (PowerGrid Energy),12
+2027-02-20,AP payments - new purchases,-1304.55,,12
+2027-02-20,AR collections - new sales,2191.35,,12
+2027-02-21,AP payments - new purchases,-1304.55,,12
+2027-02-21,AR collections - new sales,2191.35,,12
+2027-02-22,AP payments - new purchases,-1304.55,,12
+2027-02-22,AR collections - new sales,2191.35,,12
+2027-02-22,Payroll & taxes,-3650.0,HMRC PAYE/NIC,12
+2027-02-23,AP payments - new purchases,-1304.55,,13
+2027-02-23,AR collections - new sales,2191.35,,13
+2027-02-24,AP payments - new purchases,-1304.55,,13
+2027-02-24,AR collections - new sales,2191.35,,13
+2027-02-25,AP payments - new purchases,-1304.55,,13
+2027-02-25,AR collections - new sales,2191.35,,13
+2027-02-25,Payroll & taxes,-14200.0,Payroll,13
+2027-02-26,AP payments - new purchases,-1304.55,,13
+2027-02-26,AR collections - new sales,2191.35,,13
+2027-02-27,AP payments - new purchases,-1304.55,,13
+2027-02-27,AR collections - new sales,2191.35,,13
+2027-02-27,Overheads,-1800.0,Delivery & fuel (SwiftVan),13
+2027-02-28,AP payments - new purchases,-1563.26,,13
+2027-02-28,AR collections - new sales,2191.35,,13
+2027-02-28,Overheads,-25.0,Bank charges,13
+2027-03-01,AP payments - new purchases,-1563.26,,13
+2027-03-01,AR collections - new sales,2191.35,,13
+2027-03-01,Overheads,-5400.0,"Rent (Docklands Property Ltd, direct debit)",13

@@ -1,0 +1,160 @@
+gl_id,date,source,reference,account,amount_gbp
+GL-00001,2026-09-01,supplier_invoice,BILL-0016,Rent,-4500.0
+GL-00002,2026-09-01,sales_invoice,INV-1067,Revenue,4770.09
+GL-00003,2026-09-03,supplier_invoice,BILL-0017,Cost of sales - stock,-4417.85
+GL-00004,2026-09-03,supplier_invoice,BILL-0018,Cost of sales - stock,-4159.14
+GL-00005,2026-09-03,supplier_invoice,BILL-0019,Software,-189.0
+GL-00006,2026-09-03,sales_invoice,INV-1047,Revenue,2270.79
+GL-00007,2026-09-03,sales_invoice,INV-1059,Revenue,872.56
+GL-00008,2026-09-03,sales_invoice,INV-1063,Revenue,1149.35
+GL-00009,2026-09-05,supplier_invoice,BILL-0020,Utilities,-835.18
+GL-00010,2026-09-05,sales_invoice,INV-1061,Revenue,1418.47
+GL-00011,2026-09-06,sales_invoice,INV-1038,Revenue,849.64
+GL-00012,2026-09-07,sales_invoice,INV-1035,Revenue,2865.81
+GL-00013,2026-09-07,sales_invoice,INV-1048,Revenue,2590.82
+GL-00014,2026-09-07,sales_invoice,INV-1050,Revenue,1037.97
+GL-00015,2026-09-08,supplier_invoice,BILL-0021,Cost of sales - stock,-6037.96
+GL-00016,2026-09-08,supplier_invoice,BILL-0022,Cost of sales - stock,-4492.66
+GL-00017,2026-09-08,sales_invoice,INV-1045,Revenue,1231.59
+GL-00018,2026-09-09,sales_invoice,INV-1036,Revenue,2654.49
+GL-00019,2026-09-09,sales_invoice,INV-1040,Revenue,2930.84
+GL-00020,2026-09-09,sales_invoice,INV-1049,Revenue,2631.75
+GL-00021,2026-09-10,supplier_invoice,BILL-0023,Insurance,-310.0
+GL-00022,2026-09-11,supplier_invoice,BILL-0024,Cost of sales - stock,-5692.14
+GL-00023,2026-09-11,sales_invoice,INV-1043,Revenue,1268.31
+GL-00024,2026-09-12,supplier_invoice,BILL-0025,Cost of sales - stock,-3094.74
+GL-00025,2026-09-13,sales_invoice,INV-1041,Revenue,2350.6
+GL-00026,2026-09-13,sales_invoice,INV-1056,Revenue,3007.5
+GL-00027,2026-09-14,sales_invoice,INV-1057,Revenue,1807.43
+GL-00028,2026-09-15,supplier_invoice,BILL-0026,Marketing,-1042.18
+GL-00029,2026-09-15,sales_invoice,INV-1042,Revenue,3031.2
+GL-00030,2026-09-15,sales_invoice,INV-1052,Revenue,4846.73
+GL-00031,2026-09-15,sales_invoice,INV-1065,Revenue,2918.36
+GL-00032,2026-09-16,sales_invoice,INV-1060,Revenue,1074.24
+GL-00033,2026-09-17,sales_invoice,INV-1066,Revenue,3446.08
+GL-00034,2026-09-18,sales_invoice,INV-1054,Revenue,890.57
+GL-00035,2026-09-19,supplier_invoice,BILL-0027,Cost of sales - stock,-4683.22
+GL-00036,2026-09-19,sales_invoice,INV-1058,Revenue,1962.22
+GL-00037,2026-09-20,supplier_invoice,BILL-0028,Cost of sales - stock,-6363.17
+GL-00038,2026-09-20,sales_invoice,INV-1064,Revenue,877.49
+GL-00039,2026-09-21,sales_invoice,INV-1039,Revenue,1243.8
+GL-00040,2026-09-21,sales_invoice,INV-1051,Revenue,1640.64
+GL-00041,2026-09-21,sales_invoice,INV-1053,Revenue,5256.99
+GL-00042,2026-09-21,sales_invoice,INV-1062,Revenue,1311.47
+GL-00043,2026-09-22,sales_invoice,INV-1037,Revenue,1977.4
+GL-00044,2026-09-22,sales_invoice,INV-1044,Revenue,2192.24
+GL-00045,2026-09-22,sales_invoice,INV-1068,Revenue,7182.41
+GL-00046,2026-09-24,sales_invoice,INV-1055,Revenue,762.29
+GL-00047,2026-09-25,supplier_invoice,BILL-0029,Cost of sales - stock,-6026.97
+GL-00048,2026-09-25,supplier_invoice,BILL-0030,Cost of sales - stock,-3205.24
+GL-00049,2026-09-25,payroll,PAYE-2026-09,Payroll taxes,-3650.0
+GL-00050,2026-09-25,payroll,PAYROLL-2026-09,Wages,-14200.0
+GL-00051,2026-09-27,sales_invoice,INV-1046,Revenue,1580.42
+GL-00052,2026-09-28,supplier_invoice,BILL-0031,Delivery & fuel,-1316.29
+GL-00053,2026-09-30,bank,BANK-FEES-2026-09,Bank charges,-21.4
+GL-00054,2026-10-01,supplier_invoice,BILL-0032,Rent,-4500.0
+GL-00055,2026-10-01,sales_invoice,INV-1081,Revenue,3117.73
+GL-00056,2026-10-03,supplier_invoice,BILL-0033,Cost of sales - stock,-5450.36
+GL-00057,2026-10-03,supplier_invoice,BILL-0034,Cost of sales - stock,-4119.21
+GL-00058,2026-10-03,supplier_invoice,BILL-0035,Software,-189.0
+GL-00059,2026-10-03,sales_invoice,INV-1101,Revenue,4370.65
+GL-00060,2026-10-04,supplier_invoice,BILL-0036,Cost of sales - stock,-3623.9
+GL-00061,2026-10-05,supplier_invoice,BILL-0037,Utilities,-834.95
+GL-00062,2026-10-05,sales_invoice,INV-1079,Revenue,1317.71
+GL-00063,2026-10-05,sales_invoice,INV-1090,Revenue,2359.99
+GL-00064,2026-10-06,sales_invoice,INV-1072,Revenue,917.54
+GL-00065,2026-10-07,supplier_invoice,BILL-0038,Cost of sales - stock,-6253.75
+GL-00066,2026-10-07,supplier_invoice,BILL-0039,Cost of sales - stock,-3644.11
+GL-00067,2026-10-07,sales_invoice,INV-1080,Revenue,1108.11
+GL-00068,2026-10-08,sales_invoice,INV-1086,Revenue,3723.66
+GL-00069,2026-10-09,sales_invoice,INV-1069,Revenue,1668.2
+GL-00070,2026-10-09,sales_invoice,INV-1074,Revenue,3615.4
+GL-00071,2026-10-10,supplier_invoice,BILL-0040,Insurance,-310.0
+GL-00072,2026-10-10,sales_invoice,INV-1077,Revenue,1200.0
+GL-00073,2026-10-10,sales_invoice,INV-1097,Revenue,973.09
+GL-00074,2026-10-11,sales_invoice,INV-1102,Revenue,6577.63
+GL-00075,2026-10-12,sales_invoice,INV-1084,Revenue,944.81
+GL-00076,2026-10-13,sales_invoice,INV-1098,Revenue,918.26
+GL-00077,2026-10-15,sales_invoice,INV-1073,Revenue,787.71
+GL-00078,2026-10-15,sales_invoice,INV-1099,Revenue,2403.24
+GL-00079,2026-10-16,sales_invoice,INV-1088,Revenue,779.42
+GL-00080,2026-10-17,supplier_invoice,BILL-0041,Cost of sales - stock,-3695.57
+GL-00081,2026-10-17,sales_invoice,INV-1075,Revenue,3417.31
+GL-00082,2026-10-17,sales_invoice,INV-1082,Revenue,2749.39
+GL-00083,2026-10-17,sales_invoice,INV-1100,Revenue,2569.51
+GL-00084,2026-10-18,supplier_invoice,BILL-0042,Cost of sales - stock,-4192.04
+GL-00085,2026-10-18,supplier_invoice,BILL-0043,Cost of sales - stock,-5685.89
+GL-00086,2026-10-18,supplier_invoice,BILL-0044,Cost of sales - stock,-4074.65
+GL-00087,2026-10-18,sales_invoice,INV-1070,Revenue,2894.38
+GL-00088,2026-10-18,sales_invoice,INV-1095,Revenue,1767.12
+GL-00089,2026-10-19,sales_invoice,INV-1087,Revenue,4733.1
+GL-00090,2026-10-20,supplier_invoice,BILL-0045,Cost of sales - stock,-5096.73
+GL-00091,2026-10-20,sales_invoice,INV-1093,Revenue,1387.77
+GL-00092,2026-10-21,sales_invoice,INV-1078,Revenue,1310.19
+GL-00093,2026-10-22,sales_invoice,INV-1091,Revenue,1852.22
+GL-00094,2026-10-24,sales_invoice,INV-1076,Revenue,3457.71
+GL-00095,2026-10-25,sales_invoice,INV-1071,Revenue,2605.9
+GL-00096,2026-10-25,sales_invoice,INV-1083,Revenue,2300.26
+GL-00097,2026-10-25,sales_invoice,INV-1092,Revenue,2707.07
+GL-00098,2026-10-25,sales_invoice,INV-1096,Revenue,1514.34
+GL-00099,2026-10-25,payroll,PAYE-2026-10,Payroll taxes,-3650.0
+GL-00100,2026-10-25,payroll,PAYROLL-2026-10,Wages,-14200.0
+GL-00101,2026-10-27,sales_invoice,INV-1085,Revenue,1134.83
+GL-00102,2026-10-27,sales_invoice,INV-1089,Revenue,887.28
+GL-00103,2026-10-28,supplier_invoice,BILL-0046,Delivery & fuel,-1449.85
+GL-00104,2026-10-28,sales_invoice,INV-1094,Revenue,1244.12
+GL-00105,2026-10-31,bank,BANK-FEES-2026-10,Bank charges,-24.1
+GL-00106,2026-11-01,supplier_invoice,BILL-0047,Rent,-4500.0
+GL-00107,2026-11-01,sales_invoice,INV-1103,Revenue,1990.49
+GL-00108,2026-11-01,sales_invoice,INV-1129,Revenue,1070.34
+GL-00109,2026-11-01,sales_invoice,INV-1135,Revenue,7695.73
+GL-00110,2026-11-02,sales_invoice,INV-1106,Revenue,951.52
+GL-00111,2026-11-03,supplier_invoice,BILL-0048,Software,-189.0
+GL-00112,2026-11-04,supplier_invoice,BILL-0049,Cost of sales - stock,-5533.15
+GL-00113,2026-11-04,supplier_invoice,BILL-0050,Cost of sales - stock,-4828.96
+GL-00114,2026-11-04,sales_invoice,INV-1118,Revenue,1039.29
+GL-00115,2026-11-04,sales_invoice,INV-1127,Revenue,1428.97
+GL-00116,2026-11-05,supplier_invoice,BILL-0051,Cost of sales - stock,-4548.8
+GL-00117,2026-11-05,supplier_invoice,BILL-0052,Utilities,-1009.91
+GL-00118,2026-11-07,sales_invoice,INV-1113,Revenue,1811.26
+GL-00119,2026-11-07,sales_invoice,INV-1133,Revenue,2593.65
+GL-00120,2026-11-08,sales_invoice,INV-1104,Revenue,2251.52
+GL-00121,2026-11-08,sales_invoice,INV-1124,Revenue,1838.47
+GL-00122,2026-11-08,sales_invoice,INV-1131,Revenue,912.43
+GL-00123,2026-11-09,supplier_invoice,BILL-0053,Cost of sales - stock,-5881.93
+GL-00124,2026-11-09,supplier_invoice,BILL-0054,Cost of sales - stock,-3728.89
+GL-00125,2026-11-09,sales_invoice,INV-1108,Revenue,3506.13
+GL-00126,2026-11-10,supplier_invoice,BILL-0055,Insurance,-310.0
+GL-00127,2026-11-12,sales_invoice,INV-1115,Revenue,2764.91
+GL-00128,2026-11-13,sales_invoice,INV-1136,Revenue,5435.04
+GL-00129,2026-11-14,supplier_invoice,BILL-0056,Cost of sales - stock,-5700.61
+GL-00130,2026-11-14,sales_invoice,INV-1114,Revenue,1706.22
+GL-00131,2026-11-14,sales_invoice,INV-1116,Revenue,3130.56
+GL-00132,2026-11-15,supplier_invoice,BILL-0057,Marketing,-957.32
+GL-00133,2026-11-15,sales_invoice,INV-1117,Revenue,3026.44
+GL-00134,2026-11-15,sales_invoice,INV-1122,Revenue,891.11
+GL-00135,2026-11-15,sales_invoice,INV-1125,Revenue,2008.23
+GL-00136,2026-11-16,sales_invoice,INV-1109,Revenue,2545.33
+GL-00137,2026-11-16,sales_invoice,INV-1111,Revenue,1537.98
+GL-00138,2026-11-18,sales_invoice,INV-1123,Revenue,641.38
+GL-00139,2026-11-18,sales_invoice,INV-1128,Revenue,1459.73
+GL-00140,2026-11-19,sales_invoice,INV-1105,Revenue,2787.77
+GL-00141,2026-11-19,sales_invoice,INV-1112,Revenue,1402.25
+GL-00142,2026-11-20,supplier_invoice,BILL-0058,Cost of sales - stock,-3742.74
+GL-00143,2026-11-20,supplier_invoice,BILL-0059,Cost of sales - stock,-4115.46
+GL-00144,2026-11-21,supplier_invoice,BILL-0060,Cost of sales - stock,-5336.85
+GL-00145,2026-11-21,sales_invoice,INV-1119,Revenue,1581.49
+GL-00146,2026-11-22,sales_invoice,INV-1110,Revenue,2268.41
+GL-00147,2026-11-23,supplier_invoice,BILL-0061,Cost of sales - stock,-4570.1
+GL-00148,2026-11-25,payroll,PAYE-2026-11,Payroll taxes,-3650.0
+GL-00149,2026-11-25,payroll,PAYROLL-2026-11,Wages,-14200.0
+GL-00150,2026-11-26,sales_invoice,INV-1120,Revenue,4258.2
+GL-00151,2026-11-27,sales_invoice,INV-1130,Revenue,1529.8
+GL-00152,2026-11-28,supplier_invoice,BILL-0062,Delivery & fuel,-1455.27
+GL-00153,2026-11-28,sales_invoice,INV-1107,Revenue,1059.78
+GL-00154,2026-11-28,sales_invoice,INV-1121,Revenue,4927.37
+GL-00155,2026-11-28,sales_invoice,INV-1126,Revenue,2295.04
+GL-00156,2026-11-28,sales_invoice,INV-1132,Revenue,799.93
+GL-00157,2026-11-28,sales_invoice,INV-1134,Revenue,3032.63
+GL-00158,2026-11-30,bank_rec,BANK-FEES-2026-11,Bank charges,-29.9
+GL-00159,2026-11-30,bank_rec,INTEREST-2026-11,Interest income,3.12

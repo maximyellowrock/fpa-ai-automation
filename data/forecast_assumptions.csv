@@ -1,0 +1,24 @@
+assumption,value,explanation
+forecast_start,2026-12-01,Week 1 = Tue 1 Dec to Mon 7 Dec 2026; 13 weeks in total
+opening_cash_gbp,63617.78,"Adjusted (reconciled) cash balance at 30 Nov 2026. Timing items are already inside it, so do not forecast them again"
+minimum_cash_buffer_gbp,25000.0,About one month of payroll and rent. Weeks that close below this get a warning
+open_ar_rule,due_date + customer average delay,Average delay from paid invoice history (answer_key/customer_payment_behaviour.csv)
+overdue_ar_rule,collect in week 2,"If the expected date is already past, assume collection after chasing, in week 2"
+doubtful_ar_rule,exclude 90+ days overdue,Invoices more than 90 days overdue are not forecast (doubtful debt)
+open_ap_rule,pay on due date,Company policy: suppliers are paid on the due date
+ap_inbox_rule,include approved inbox bills,"All inbox bills except the duplicate. PowerGrid at the corrected total 1,214.88. Kent Dairy due date from 14-day terms"
+new_sales_net_by_month,budget.csv Revenue,Spread evenly over the days of each month
+new_sales_vat_uplift,1.08,"40% packaging at 20% VAT, 60% food at 0% VAT"
+new_sales_collection_days,43,Weighted average days from invoice to payment in history
+new_purchases_pct_of_sales,0.61,"Stock purchases = 61% of budget revenue (net), same as the budget"
+new_purchases_vat_uplift,1.054,Packaging supplier is 27% of stock purchases at 20% VAT
+new_purchases_payment_days,27,Weighted average stock supplier payment terms
+recurring_payments,recurring_payments.csv,"From first_month onwards, on day_of_month"
+one_off_payments,one_off_payments.csv,Corporation tax and the approved van deposit
+vat_repayment_gbp,0.0,"Only if the Aug-Oct return is a repayment (it is payable, so 0)"
+vat_repayment_date,2026-12-21,Only used if the return is a repayment
+vat_payment_date,2026-12-07,Deadline for the Aug-Oct return: 1 month and 7 days after the period end
+vat_payable_gbp,2202.84,"Aug-Oct return, computed from the ledgers (answer_key/vat_return_aug_oct_2026.json)"
+next_vat_return,2027-03-07,Nov-Jan quarter is due after the forecast ends
+duplicate_dd_refund_gbp,226.8,CloudBooks refunds the duplicate direct debit
+duplicate_dd_refund_date,2026-12-10,Assumed refund date

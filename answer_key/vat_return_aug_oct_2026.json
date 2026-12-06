@@ -1,0 +1,9 @@
+{
+  "period": "2026-08-01 to 2026-10-31",
+  "output_vat_gbp": 13801.97,
+  "input_vat_gbp": 11599.13,
+  "net_vat_gbp": 2202.84,
+  "position": "payable",
+  "filing_and_payment_deadline": "2026-12-07",
+  "note": "UK deadline is 1 month and 7 days after the period end. Most food sales are zero-rated, so input VAT can be higher than output VAT."
+}

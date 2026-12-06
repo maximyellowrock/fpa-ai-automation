@@ -1,0 +1,10 @@
+item,account,day_of_month,amount_gbp,first_month
+Payroll,Wages,25,-14200.0,2026-12
+HMRC PAYE/NIC,Payroll taxes,22,-3650.0,2026-12
+"Rent (Docklands Property Ltd, direct debit)",Rent,1,-5400.0,2026-12
+"Software (CloudBooks, direct debit)",Software,3,-226.8,2026-12
+Bank charges,Bank charges,28,-25.0,2026-12
+Insurance (Shield Business Insurance),Insurance,9,-310.0,2027-01
+Utilities (PowerGrid Energy),Utilities,19,-1180.0,2027-01
+Delivery & fuel (SwiftVan),Delivery & fuel,27,-1800.0,2027-01
+Marketing (LocalReach),Marketing,14,-720.0,2027-01

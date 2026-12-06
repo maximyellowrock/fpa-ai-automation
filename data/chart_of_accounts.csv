@@ -1,0 +1,13 @@
+account_code,account,group
+4000,Revenue,Income
+5000,Cost of sales - stock,Cost of sales
+7000,Wages,Overheads
+7010,Payroll taxes,Overheads
+7100,Rent,Overheads
+7200,Utilities,Overheads
+7300,Delivery & fuel,Overheads
+7400,Software,Overheads
+7500,Insurance,Overheads
+7600,Marketing,Overheads
+7900,Bank charges,Overheads
+8000,Interest income,Other income
