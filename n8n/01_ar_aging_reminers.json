@@ -1,0 +1,742 @@
+{
+  "name": "FP&A 1 - AR Aging & Reminders",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -1120,
+        16
+      ],
+      "id": "6c037aac-c81f-4754-ab25-43aaab26ea00",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1899922273,
+          "mode": "list",
+          "cachedResultName": "settings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1899922273"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -944,
+        16
+      ],
+      "id": "55ed189f-564d-459b-ab9b-93e35f8ab94c",
+      "name": "Read settings",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1579828735,
+          "mode": "list",
+          "cachedResultName": "reminder_log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1579828735"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -448,
+        16
+      ],
+      "id": "3412c820-e877-4380-ac7b-3a3c3e8f2eb5",
+      "name": "Read reminder log",
+      "alwaysOutputData": true,
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// ==========================================================\n// AR aging + payment reminders + credit limit check\n// Input: settings, customers, sales invoices, reminder log\n// Output: one item per result, with a \"type\" field:\n//   type = \"aging\"        -> one row per customer for the ar_aging sheet\n//   type = \"reminder\"     -> one email per customer with overdue invoices\n//   type = \"credit_alert\" -> one Telegram message if a customer is over the limit\n// ==========================================================\n \n// ---- 1. Read the data from the earlier nodes ----\n// settings: trim column names and values, so \"test_mode \" or \" TRUE\" still work\nconst rawSettings = $('Read settings').first().json;\nconst settings = {};\nfor (const [k, v] of Object.entries(rawSettings)) {\n  settings[String(k).trim().toLowerCase()] = typeof v === 'string' ? v.trim() : v;\n}\nconst customers = $('Read customers').all().map(i => i.json);\nconst invoices = $('Read invoices').all().map(i => i.json);\nconst log = $('Read reminder log').all().map(i => i.json).filter(r => r.customer_id);\n \n// ---- 2. Settings and small helpers ----\nconst DAY = 24 * 60 * 60 * 1000;\n// as_of_date fixes \"today\" so the result can be checked against the answer key.\n// Remove it from the settings sheet to use the real date.\nconst asOf = settings.as_of_date ? new Date(String(settings.as_of_date).slice(0, 10) + 'T00:00:00Z') : new Date();\n// Safety first: test mode stays ON unless the sheet says exactly FALSE.\n// If the setting is missing or misspelled, emails still go to the test address only.\nconst testMode = String(settings.test_mode ?? 'true').toLowerCase() !== 'false';\nconst testEmail = settings.test_email;\nif (testMode && !testEmail) {\n  throw new Error('test_mode is on but test_email is empty in the settings sheet. No emails were sent.');\n}\nconst cooldownDays = Number(settings.reminder_cooldown_days || 7);\nconst now = new Date().toISOString().slice(0, 16).replace('T', ' ');\n \nconst num = v => Number(String(v ?? '').replace(/[£,\\s]/g, '')) || 0;\nconst round2 = v => Math.round(v * 100) / 100;\nconst toDate = s => new Date(String(s).slice(0, 10) + 'T00:00:00Z');\nconst gbp = v => '£' + v.toFixed(2).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\nconst MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];\nconst ukDate = d => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;\n \nfunction bucket(daysOverdue) {\n  if (daysOverdue <= 0) return 'not_due';\n  if (daysOverdue <= 30) return 'd1_30';\n  if (daysOverdue <= 60) return 'd31_60';\n  if (daysOverdue <= 90) return 'd61_90';\n  return 'd90_plus';\n}\n \n// ---- 3. Open invoices with days overdue ----\nconst open = invoices\n  .map(inv => {\n    const due = toDate(inv.due_date);\n    return {\n      invoice_id: inv.invoice_id,\n      customer_id: inv.customer_id,\n      due,\n      outstanding: num(inv.outstanding_gbp),\n      days_overdue: Math.round((asOf - due) / DAY),\n    };\n  })\n  .filter(o => o.outstanding > 0.005);\n \n// ---- 4. Aging table: one row per customer ----\nconst aging = {};\nfor (const c of customers) {\n  aging[c.customer_id] = {\n    customer_id: c.customer_id, customer_name: c.customer_name,\n    not_due: 0, d1_30: 0, d31_60: 0, d61_90: 0, d90_plus: 0, total_gbp: 0,\n    credit_limit_gbp: num(c.credit_limit_gbp), over_credit_limit: false, updated_at: now,\n  };\n}\nfor (const o of open) {\n  const row = aging[o.customer_id];\n  row[bucket(o.days_overdue)] += o.outstanding;\n  row.total_gbp += o.outstanding;\n}\nconst agingRows = Object.values(aging).map(r => {\n  for (const k of ['not_due', 'd1_30', 'd31_60', 'd61_90', 'd90_plus', 'total_gbp']) r[k] = round2(r[k]);\n  r.over_credit_limit = r.total_gbp > r.credit_limit_gbp;\n  return r;\n});\n \n// ---- 5. Reminder emails: one per customer with overdue invoices ----\n// Read sent_at in both formats: \"2026-12-06 22:11\" and UK \"06/12/2026 22:11:00\".\n// If a date cannot be read, treat it as \"sent today\" (safer: no duplicate email).\nfunction parseSent(v) {\n  const s = String(v ?? '').trim();\n  let m = s.match(/^(\\d{4})-(\\d{2})-(\\d{2})[ T]?(\\d{2})?:?(\\d{2})?/);\n  if (m) return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)));\n  m = s.match(/^(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})\\s*(\\d{1,2})?:?(\\d{2})?/);\n  if (m) return new Date(Date.UTC(+m[3], +m[2] - 1, +m[1], +(m[4] || 0), +(m[5] || 0)));\n  return new Date();\n}\nconst lastSent = {};\nfor (const r of log) {\n  const t = parseSent(r.sent_at);\n  if (!lastSent[r.customer_id] || t > lastSent[r.customer_id]) lastSent[r.customer_id] = t;\n}\n \nconst TEXT = {\n  friendly: {\n    subject: 'Payment reminder: overdue invoices',\n    intro: 'We hope you are well. Our records show that the invoices below are now past their due date.',\n    ask: 'If you have already paid, please ignore this email. Otherwise, please arrange payment as soon as possible.',\n  },\n  firm: {\n    subject: 'Second reminder: overdue balance of {total}',\n    intro: 'The invoices below are still unpaid, and some are now more than 30 days overdue.',\n    ask: 'Please arrange payment within 7 days, or reply to this email if there is a problem with any invoice.',\n  },\n  final: {\n    subject: 'Final notice: overdue balance of {total}',\n    intro: 'This is a final notice. Some of the invoices below are now more than 60 days overdue.',\n    ask: 'Please pay within 7 days. If we do not receive payment or hear from you, we may put your account on hold.',\n  },\n};\n \nconst reminders = [];\nfor (const c of customers) {\n  const overdue = open.filter(o => o.customer_id === c.customer_id && o.days_overdue > 0)\n    .sort((a, b) => b.days_overdue - a.days_overdue);\n  if (overdue.length === 0) continue;\n \n  // cooldown: no second email to the same customer within N days\n  const last = lastSent[c.customer_id];\n  if (last && (asOf - last) / DAY < cooldownDays) continue;\n \n  const maxDays = overdue[0].days_overdue;\n  const level = maxDays <= 30 ? 'friendly' : maxDays <= 60 ? 'firm' : 'final';\n  const total = round2(overdue.reduce((s, o) => s + o.outstanding, 0));\n  const t = TEXT[level];\n  const lines = overdue.map(o =>\n    `- ${o.invoice_id}, due ${ukDate(o.due)}, ${gbp(o.outstanding)} (${o.days_overdue} days overdue)`).join('\\n');\n \n  const body = [\n    `Dear ${c.contact_name},`, '',\n    t.intro, '',\n    lines, '',\n    `Total overdue: ${gbp(total)}`, '',\n    t.ask, '',\n    'Kind regards,', 'Credit Control', 'Thameside Catering Supplies Ltd',\n  ].join('\\n');\n \n  const subject = t.subject.replace('{total}', gbp(total));\n  reminders.push({\n    type: 'reminder',\n    to: testMode ? testEmail : c.email,\n    subject: testMode ? `[TEST - for ${c.email}] ${subject}` : subject,\n    body,\n    // fields for the reminder_log sheet\n    sent_at: now,\n    invoice_id: overdue.map(o => o.invoice_id).join(';'),\n    customer_id: c.customer_id,\n    customer_name: c.customer_name,\n    sent_to: testMode ? testEmail : c.email,\n    days_overdue: maxDays,\n    outstanding_gbp: total,\n    reminder_level: level,\n  });\n}\n \n// ---- 6. Credit limit alert (one message for all customers) ----\nconst breaches = agingRows.filter(r => r.over_credit_limit);\nconst alerts = breaches.length === 0 ? [] : [{\n  type: 'credit_alert',\n  text: '⚠️ Credit limit alert (' + ukDate(asOf) + ')\\n\\n' + breaches.map(r =>\n    `${r.customer_name}: balance ${gbp(r.total_gbp)}, limit ${gbp(r.credit_limit_gbp)}, over by ${gbp(round2(r.total_gbp - r.credit_limit_gbp))}`\n  ).join('\\n') + '\\n\\nAction: review new orders before delivery.',\n}];\n \n// ---- 7. Output ----\nreturn [\n  ...agingRows.map(r => ({ json: { type: 'aging', ...r } })),\n  ...reminders.map(r => ({ json: r })),\n  ...alerts.map(a => ({ json: a })),\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -288,
+        16
+      ],
+      "id": "745f7148-f765-4eb1-b0e6-efa6d670b851",
+      "name": "Calculate AR aging"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "customers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -784,
+        16
+      ],
+      "id": "5ff158ce-84f1-4f8a-88e3-90b48f287e34",
+      "name": "Read customers",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1476144246,
+          "mode": "list",
+          "cachedResultName": "sales_invoices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1476144246"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -624,
+        16
+      ],
+      "id": "f4dc9651-b609-4c98-9229-f256862495ca",
+      "name": "Read invoices",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1020887128,
+          "mode": "list",
+          "cachedResultName": "ar_aging",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1020887128"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "customer_id"
+          ],
+          "schema": [
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "not_due",
+              "displayName": "not_due",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "d1_30",
+              "displayName": "d1_30",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "d31_60",
+              "displayName": "d31_60",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "d61_90",
+              "displayName": "d61_90",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "d90_plus",
+              "displayName": "d90_plus",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "total_gbp",
+              "displayName": "total_gbp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "credit_limit_gbp",
+              "displayName": "credit_limit_gbp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "over_credit_limit",
+              "displayName": "over_credit_limit",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "updated_at",
+              "displayName": "updated_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        112,
+        -112
+      ],
+      "id": "ce5bfa8c-9969-4b93-bc27-2996019cc0d5",
+      "name": "Write ar aging",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "text",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        16
+      ],
+      "id": "22ed66cd-6300-4e9e-85cb-22965590d445",
+      "name": "Send reminder email",
+      "webhookId": "bed80957-6030-4460-b468-c0b598b3d3e2",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "c7qoJ00nKoVX5X7C",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1579828735,
+          "mode": "list",
+          "cachedResultName": "reminder_log",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1579828735"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "sent_at": "={{ $('Route by type').item.json.sent_at }}",
+            "invoice_id": "={{ $('Route by type').item.json.invoice_id }}",
+            "customer_id": "={{ $('Route by type').item.json.customer_id }}",
+            "customer_name": "={{ $('Route by type').item.json.customer_name }}",
+            "sent_to": "={{ $('Route by type').item.json.sent_to }}",
+            "days_overdue": "={{ $('Route by type').item.json.days_overdue }}",
+            "outstanding_gbp": "={{ $('Route by type').item.json.outstanding_gbp }}",
+            "reminder_level": "={{ $('Route by type').item.json.reminder_level }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "sent_at",
+              "displayName": "sent_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "invoice_id",
+              "displayName": "invoice_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_id",
+              "displayName": "customer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "customer_name",
+              "displayName": "customer_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sent_to",
+              "displayName": "sent_to",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "days_overdue",
+              "displayName": "days_overdue",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "outstanding_gbp",
+              "displayName": "outstanding_gbp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reminder_level",
+              "displayName": "reminder_level",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        464,
+        16
+      ],
+      "id": "0869b5cb-587f-4594-8d4c-0cdc63682a40",
+      "name": "Log reminder",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "aging",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "d3b8d2c5-8a0b-43c1-8dab-3ce5202c66d5"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "aging"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "c8076c4e-16cc-498a-94e8-b6761e0d2427",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "reminder",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "reminder"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2af326b2-49e3-4824-be85-4a98af3fc0e2",
+                    "leftValue": "={{ $json.type }}",
+                    "rightValue": "credit_alert",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "credit_alert"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        -112,
+        0
+      ],
+      "id": "697ee9e7-5beb-45d0-8f3c-40c0e5734206",
+      "name": "Route by type"
+    },
+    {
+      "parameters": {
+        "chatId": "1593229020",
+        "text": "={{ $json.text }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        112
+      ],
+      "id": "3bba7b79-2d45-442a-9d0f-6e78895aa749",
+      "name": "Send a text message",
+      "webhookId": "cb60eef9-b765-4bf2-a1a8-8fe515439957",
+      "credentials": {
+        "telegramApi": {
+          "id": "dupFd4vEjUDuhxC0",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -1120,
+        176
+      ],
+      "id": "eaa54df7-53d0-4b01-8d13-867ffb80ec8a",
+      "name": "Every day 08:00"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read settings": {
+      "main": [
+        [
+          {
+            "node": "Read customers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read reminder log": {
+      "main": [
+        [
+          {
+            "node": "Calculate AR aging",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read customers": {
+      "main": [
+        [
+          {
+            "node": "Read invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read invoices": {
+      "main": [
+        [
+          {
+            "node": "Read reminder log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculate AR aging": {
+      "main": [
+        [
+          {
+            "node": "Route by type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send reminder email": {
+      "main": [
+        [
+          {
+            "node": "Log reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route by type": {
+      "main": [
+        [
+          {
+            "node": "Write ar aging",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send reminder email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Every day 08:00": {
+      "main": [
+        [
+          {
+            "node": "Read settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Europe/London",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "versionId": "e1f88cfa-93fc-4417-ab7a-d0af96d8d864",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"
+  },
+  "nodeGroups": [],
+  "id": "1sBBSBqpZjEs042r",
+  "tags": []
+}
