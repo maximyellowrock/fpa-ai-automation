@@ -1,0 +1,574 @@
+{
+  "name": "FP&A 2 - AP Invoice Processing",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -992,
+        0
+      ],
+      "id": "be39dd4a-4769-4304-b48d-0b13cb9c7aed",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1899922273,
+          "mode": "list",
+          "cachedResultName": "settings",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1899922273"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -816,
+        0
+      ],
+      "id": "a40eeb1a-b1e4-4c46-a4d0-6a0cd483ea66",
+      "name": "Read settings",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1767813964,
+          "mode": "list",
+          "cachedResultName": "suppliers",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1767813964"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -608,
+        0
+      ],
+      "id": "8f7f36cd-68c8-43f2-818f-d14c071ff13f",
+      "name": "Read suppliers",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 632508237,
+          "mode": "list",
+          "cachedResultName": "supplier_invoices",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=632508237"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -416,
+        0
+      ],
+      "id": "2defacf8-ec7b-4d6f-94d0-3a8167067471",
+      "name": "Read AP ledger",
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "https://drive.google.com/drive/u/1/folders/1J7305MSDe7uzpwsBwVEHiOgWagcTsdzi",
+            "mode": "url"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -224,
+        0
+      ],
+      "id": "6e6b2ab1-b632-4e1c-9d67-f3912ba91c6f",
+      "name": "List inbox files",
+      "executeOnce": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "VMdhl84GOsv0IGtR",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -32,
+        0
+      ],
+      "id": "7dae5074-8f6e-436f-a0da-a4da5b041b35",
+      "name": "Download invoice",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "VMdhl84GOsv0IGtR",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "document",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3.5-flash-lite"
+        },
+        "text": "What's in this documYou are an accounts payable clerk. Read this supplier invoice and extract the fields below.\n\nRules:\n- Copy every number exactly as printed on the invoice. Do NOT correct, round or recalculate anything, even if the numbers do not add up.\n- Dates must be in YYYY-MM-DD format.\n- If a field is not printed on the invoice, use null. Do not guess.\n- payment_terms_days: only if the invoice says something like \"30 days\" or \"payment terms: 14 days\", otherwise null.\n- Amounts are numbers without the £ sign or commas.\n\nReturn ONLY valid JSON, no markdown, no extra text:\n{\"supplier_name\": \"...\", \"supplier_invoice_ref\": \"...\", \"invoice_date\": \"YYYY-MM-DD\", \"due_date\": \"YYYY-MM-DD or null\", \"payment_terms_days\": null, \"net_gbp\": 0, \"vat_gbp\": 0, \"gross_gbp\": 0}ent?",
+        "inputType": "binary",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        192,
+        0
+      ],
+      "id": "5e576ad8-e350-4ffc-8810-638525471926",
+      "name": "Read invoice with AI",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EZD2CeXZCn31nWMM",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "//   3. Is this invoice already in the AP ledger (duplicate)?\n//   4. Is the due date missing? -> calculate it from payment terms\n//   5. Is the total over the approval limit?\n// Output: one item per invoice, ready for the ap_review sheet,\n// plus alert_text for Telegram when someone must act.\n// ==========================================================\n \n// ---- 1. Data from earlier nodes ----\nconst rawSettings = $('Read settings').first().json;\nconst settings = {};\nfor (const [k, v] of Object.entries(rawSettings)) {\n  settings[String(k).trim().toLowerCase()] = typeof v === 'string' ? v.trim() : v;\n}\nconst approvalLimit = Number(settings.ap_approval_limit_gbp || 5000);\nconst suppliers = $('Read suppliers').all().map(i => i.json);\nconst ledger = $('Read AP ledger').all().map(i => i.json);\nconst files = $('List inbox files').all().map(i => i.json);\n \n// ---- 2. Helpers ----\nconst num = v => (v === null || v === undefined || v === '') ? null\n  : Number(String(v).replace(/[£,\\s]/g, ''));\nconst round2 = v => Math.round(v * 100) / 100;\nconst clean = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');\nconst gbp = v => '£' + Number(v).toFixed(2).replace(/\\B(?=(\\d{3})+(?!\\d))/g, ',');\nconst addDays = (iso, days) => {\n  const d = new Date(iso + 'T00:00:00Z');\n  d.setUTCDate(d.getUTCDate() + Number(days));\n  return d.toISOString().slice(0, 10);\n};\nconst now = new Date().toISOString().slice(0, 16).replace('T', ' ');\n \nfunction readAiJson(item) {\n  // Gemini can return the text in different places; join all text parts\n  const parts = item.content?.parts ?? item.parts ?? [];\n  let text = parts.map(p => p.text || '').join('');\n  if (!text && typeof item.text === 'string') text = item.text;\n  text = text.replace(/```json|```/g, '').trim();\n  try { return JSON.parse(text); } catch (e) { return null; }\n}\n \n// ---- 3. Check every invoice ----\nreturn $input.all().map((item, i) => {\n  const file = files[item.pairedItem?.item ?? i] || {};\n  const ai = readAiJson(item.json);\n  const issues = [];   // problems that BLOCK payment\n  const notes = [];    // information only\n \n  if (!ai) {\n    return { json: {\n      processed_at: now, file_name: file.name, supplier_name: '', supplier_id: '',\n      supplier_invoice_ref: '', invoice_date: '', due_date: '', net_gbp: '', vat_gbp: '', gross_gbp: '',\n      status: 'needs_review', issues: 'AI could not read this file', approval: 'not_required',\n      needs_alert: true,\n      alert_text: `⚠️ AP invoice needs review\\nFile: ${file.name}\\nProblem: the AI could not read this file.`,\n    } };\n  }\n \n  const net = num(ai.net_gbp), vat = num(ai.vat_gbp), gross = num(ai.gross_gbp);\n \n  // Check 1: net + VAT = total\n  if (net === null || vat === null || gross === null) {\n    issues.push('amounts missing on invoice');\n  } else if (Math.abs(net + vat - gross) > 0.01) {\n    issues.push(`total does not add up: net ${gbp(net)} + VAT ${gbp(vat)} = ${gbp(round2(net + vat))}, but invoice total is ${gbp(gross)}`);\n  }\n \n  // Check 2: supplier in master data\n  const supplier = suppliers.find(s => clean(s.supplier_name) === clean(ai.supplier_name))\n    || suppliers.find(s => clean(ai.supplier_name).includes(clean(s.supplier_name)) || clean(s.supplier_name).includes(clean(ai.supplier_name)));\n  if (!supplier) {\n    issues.push('new supplier, not in master data: check bank details before paying');\n  }\n \n  // Check 3: duplicate (same invoice reference already in the AP ledger)\n  const dup = ledger.find(b => clean(b.supplier_invoice_ref) === clean(ai.supplier_invoice_ref)\n    && (!supplier || b.supplier_id === supplier.supplier_id));\n  if (dup) {\n    issues.push(`possible duplicate: already in AP ledger as ${dup.bill_id} (${dup.status})`);\n  }\n \n  // Check 4: due date missing -> use payment terms\n  let dueDate = ai.due_date && ai.due_date !== 'null' ? ai.due_date : null;\n  if (!dueDate && ai.invoice_date) {\n    const terms = ai.payment_terms_days ?? (supplier ? supplier.payment_terms_days : null);\n    if (terms !== null && terms !== undefined && terms !== '') {\n      dueDate = addDays(ai.invoice_date, terms);\n      notes.push(`due date not on invoice: calculated from ${terms}-day terms`);\n    } else {\n      issues.push('due date missing and no payment terms found');\n    }\n  }\n \n  // Check 5: approval limit\n  const needsApproval = gross !== null && gross > approvalLimit;\n \n  const status = issues.length > 0 ? 'needs_review'\n    : needsApproval ? 'awaiting_approval'\n    : 'ready_to_pay';\n \n  const lines = [\n    `File: ${file.name}`,\n    `Supplier: ${ai.supplier_name} (${ai.supplier_invoice_ref})`,\n    `Total: ${gross !== null ? gbp(gross) : 'n/a'}, due ${dueDate || 'n/a'}`,\n  ];\n  let alertText = '';\n  if (status === 'needs_review') {\n    alertText = ['⚠️ AP invoice needs review', ...lines, '', 'Problems:', ...issues.map(x => '- ' + x)].join('\\n');\n  } else if (status === 'awaiting_approval') {\n    alertText = ['📝 AP invoice needs approval', ...lines, '', `Reason: total is over the ${gbp(approvalLimit)} approval limit.`].join('\\n');\n  }\n \n  return { json: {\n    processed_at: now,\n    file_name: file.name,\n    supplier_name: ai.supplier_name,\n    supplier_id: supplier ? supplier.supplier_id : '',\n    supplier_invoice_ref: ai.supplier_invoice_ref,\n    invoice_date: ai.invoice_date,\n    due_date: dueDate || '',\n    net_gbp: net, vat_gbp: vat, gross_gbp: gross,\n    status,\n    issues: [...issues, ...notes].join(' | '),\n    approval: needsApproval ? 'required' : 'not_required',\n    needs_alert: status !== 'ready_to_pay',\n    alert_text: alertText,\n  } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "21014054-ab4f-4e87-9df4-cdfaae6b5098",
+      "name": "Check invoices"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
+          "mode": "list",
+          "cachedResultName": "FP&A Automation",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1755327101,
+          "mode": "list",
+          "cachedResultName": "ap_review",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y/edit#gid=1755327101"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "processed_at",
+              "displayName": "processed_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "file_name",
+              "displayName": "file_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "supplier_name",
+              "displayName": "supplier_name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "supplier_id",
+              "displayName": "supplier_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "supplier_invoice_ref",
+              "displayName": "supplier_invoice_ref",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "invoice_date",
+              "displayName": "invoice_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "due_date",
+              "displayName": "due_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "net_gbp",
+              "displayName": "net_gbp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "vat_gbp",
+              "displayName": "vat_gbp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "gross_gbp",
+              "displayName": "gross_gbp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "issues",
+              "displayName": "issues",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "approval",
+              "displayName": "approval",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        0
+      ],
+      "id": "deebd398-8ff3-483d-8b34-bc9721acb99e",
+      "name": "Write AP review",
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "OET9HljpGFONbZEo",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "084ecd36-8a93-4fe5-b330-42b735458658",
+              "leftValue": "={{ $json.needs_alert }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        592,
+        160
+      ],
+      "id": "9d7cea5b-7df9-42e1-9190-f3af4110dc53",
+      "name": "Needs action?"
+    },
+    {
+      "parameters": {
+        "chatId": "1593229020",
+        "text": "={{ $json.alert_text }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        816,
+        64
+      ],
+      "id": "d22e5c92-2ce6-4ad4-bd0e-ca506aa6b01a",
+      "name": "Send AP alert",
+      "webhookId": "959ad818-b430-49e9-8b61-04c0a5e07354",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "telegramApi": {
+          "id": "dupFd4vEjUDuhxC0",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read settings": {
+      "main": [
+        [
+          {
+            "node": "Read suppliers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read suppliers": {
+      "main": [
+        [
+          {
+            "node": "Read AP ledger",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read AP ledger": {
+      "main": [
+        [
+          {
+            "node": "List inbox files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "List inbox files": {
+      "main": [
+        [
+          {
+            "node": "Download invoice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download invoice": {
+      "main": [
+        [
+          {
+            "node": "Read invoice with AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read invoice with AI": {
+      "main": [
+        [
+          {
+            "node": "Check invoices",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check invoices": {
+      "main": [
+        [
+          {
+            "node": "Write AP review",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Needs action?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Needs action?": {
+      "main": [
+        [
+          {
+            "node": "Send AP alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "c23f5fbd-3d2c-40b2-ada0-fb144a0e1943",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"
+  },
+  "nodeGroups": [],
+  "id": "exO9ptBq7rTQDzdq",
+  "tags": []
+}
