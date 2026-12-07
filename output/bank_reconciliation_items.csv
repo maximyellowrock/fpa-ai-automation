@@ -1,0 +1,9 @@
+item,source,reference,description,amount_gbp,adjust,adjustment_gbp,note
+unmatched_duplicate_direct_debit,bank,TXN-0007,DIRECT DEBIT CLOUDBOOKS SOFTWARE,-226.8,cash book,-226.8,Same direct debit taken twice. Ask the supplier for a refund.
+unmatched_unidentified_receipt,bank,TXN-0026,FPS CREDIT J SMITH TRANSFER,450.0,cash book,450.0,No matching entry. Post to suspense and investigate.
+unmatched_bank_charge,bank,TXN-0045,CHARGES FOR 38 FPS PAYMENTS,-11.4,cash book,-11.4,"Bank charge, not yet in the cash book."
+unmatched_interest,bank,TXN-0046,CREDIT INTEREST,3.12,cash book,3.12,"Interest from the bank, not yet in the cash book."
+unmatched_bank_charge,bank,TXN-0049,MONTHLY ACCOUNT FEE,-18.5,cash book,-18.5,"Bank charge, not yet in the cash book."
+transposition_error,cash book,INV-1045,"Cash book 2131.59, bank 1231.59",-900.0,cash book,-900.0,Digits swapped in the cash book. Difference is divisible by 9.
+unpresented_payment,cash book,HMRC-PAYE-OCT,HMRC PAYE/NIC,-3650.0,bank,-3650.0,Timing difference. Cleared by the bank: 01 Dec 2026.
+deposit_in_transit,cash book,INV-1085,Northside Coffee Co,1134.83,bank,1134.83,Timing difference. Cleared by the bank: 02 Dec 2026.

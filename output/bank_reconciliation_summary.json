@@ -1,0 +1,13 @@
+{
+  "period": "November 2026",
+  "opening_balance": 52800.0,
+  "bank_closing_balance": 66132.95,
+  "cash_book_closing_balance": 64321.36,
+  "adjusted_bank_balance": 63617.78,
+  "adjusted_cash_book_balance": 63617.78,
+  "difference_after_adjustments": 0.0,
+  "bank_lines": 49,
+  "bank_lines_matched": 43,
+  "reconciling_items": 8,
+  "unidentified_receipts_gbp": 450.0
+}
