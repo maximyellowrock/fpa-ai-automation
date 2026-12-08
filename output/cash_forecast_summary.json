@@ -1,0 +1,16 @@
+{
+  "forecast_start": "2026-12-01",
+  "forecast_end": "2027-03-01",
+  "opening_cash_gbp": 63617.78,
+  "closing_cash_week_13_gbp": 40117.29,
+  "minimum_cash_gbp": 16760.85,
+  "minimum_cash_week": 8,
+  "minimum_cash_week_start": "2027-01-19",
+  "cash_buffer_gbp": 25000.0,
+  "weeks_below_buffer": [
+    7,
+    8
+  ],
+  "total_in_gbp": 257292.97,
+  "total_out_gbp": -280793.46
+}
