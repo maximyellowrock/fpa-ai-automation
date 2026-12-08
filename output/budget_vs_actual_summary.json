@@ -1,0 +1,31 @@
+{
+  "month": "2026-11",
+  "revenue_gbp": 78179.4,
+  "revenue_growth_vs_oct_pct": 3.8,
+  "gross_profit_gbp": 30191.91,
+  "gross_margin_pct": 38.6,
+  "operating_expenses_gbp": 26301.4,
+  "operating_profit_gbp": 3890.51,
+  "operating_profit_budget_gbp": 4717.6,
+  "largest_unfavourable_variances": [
+    {
+      "account": "Marketing",
+      "variance_gbp": -357.32,
+      "variance_pct": -59.6
+    },
+    {
+      "account": "Revenue",
+      "variance_gbp": -260.6,
+      "variance_pct": -0.3
+    },
+    {
+      "account": "Cost of sales - stock",
+      "variance_gbp": -139.09,
+      "variance_pct": -0.3
+    }
+  ],
+  "unbudgeted_items": [
+    "Interest income"
+  ],
+  "ytd_sep_nov_variance_gbp": 325.19
+}
