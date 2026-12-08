@@ -213,7 +213,7 @@
     },
     {
       "parameters": {
-        "operation": "append",
+        "operation": "appendOrUpdate",
         "documentId": {
           "__rl": true,
           "value": "1rFQLW6h8xi4sJLiYPKZRi0lNpzr8lu4GKW3yjCNvW5Y",
@@ -231,7 +231,9 @@
         "columns": {
           "mappingMode": "autoMapInputData",
           "value": {},
-          "matchingColumns": [],
+          "matchingColumns": [
+            "file_name"
+          ],
           "schema": [
             {
               "id": "processed_at",
@@ -563,7 +565,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "c23f5fbd-3d2c-40b2-ada0-fb144a0e1943",
+  "versionId": "2197debd-9142-495b-a4b4-ee0956bcfc9c",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"

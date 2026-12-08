@@ -324,8 +324,7 @@
       "parameters": {
         "sendTo": "={{ $json.to }}",
         "subject": "={{ $json.subject }}",
-        "emailType": "text",
-        "message": "={{ $json.body }}",
+        "message": "={{ $json.body.replaceAll('\\n', '<br>') }}",
         "options": {
           "appendAttribution": false
         }
@@ -566,28 +565,6 @@
     },
     {
       "parameters": {
-        "chatId": "1593229020",
-        "text": "={{ $json.text }}",
-        "additionalFields": {}
-      },
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        112,
-        112
-      ],
-      "id": "3bba7b79-2d45-442a-9d0f-6e78895aa749",
-      "name": "Send a text message",
-      "webhookId": "cb60eef9-b765-4bf2-a1a8-8fe515439957",
-      "credentials": {
-        "telegramApi": {
-          "id": "dupFd4vEjUDuhxC0",
-          "name": "Telegram account"
-        }
-      }
-    },
-    {
-      "parameters": {
         "rule": {
           "interval": [
             {
@@ -604,6 +581,30 @@
       ],
       "id": "eaa54df7-53d0-4b01-8d13-867ffb80ec8a",
       "name": "Every day 08:00"
+    },
+    {
+      "parameters": {
+        "chatId": "1593229020",
+        "text": "={{ $json.text }}",
+        "additionalFields": {
+          "appendAttribution": true
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        112,
+        112
+      ],
+      "id": "3bba7b79-2d45-442a-9d0f-6e78895aa749",
+      "name": "Send credit alert",
+      "webhookId": "cb60eef9-b765-4bf2-a1a8-8fe515439957",
+      "credentials": {
+        "telegramApi": {
+          "id": "dupFd4vEjUDuhxC0",
+          "name": "Telegram account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -703,7 +704,7 @@
         ],
         [
           {
-            "node": "Send a text message",
+            "node": "Send credit alert",
             "type": "main",
             "index": 0
           }
@@ -731,7 +732,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "e1f88cfa-93fc-4417-ab7a-d0af96d8d864",
+  "versionId": "07d1e343-cb02-4291-8817-51ff376f3c33",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"
