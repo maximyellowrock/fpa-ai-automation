@@ -587,7 +587,7 @@
         "chatId": "1593229020",
         "text": "={{ $json.text }}",
         "additionalFields": {
-          "appendAttribution": true
+          "appendAttribution": false
         }
       },
       "type": "n8n-nodes-base.telegram",
@@ -732,7 +732,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "07d1e343-cb02-4291-8817-51ff376f3c33",
+  "versionId": "5d05cb6d-70e1-4c1c-acaf-0a3732bb3684",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"
