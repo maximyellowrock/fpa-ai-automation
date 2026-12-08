@@ -1,0 +1,227 @@
+{
+  "name": "FP&A 6 - Management Report",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -16
+      ],
+      "id": "bda30ee8-93a2-4e8c-9b32-86f4d1c14dea",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/home/node/.n8n-files/fpa_output/management_kpis.json",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        -432,
+        -16
+      ],
+      "id": "1e04516c-9ae0-4813-af19-1bd67a6a5897",
+      "name": "Read KPI file"
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "destinationKey": "kpis",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        -256,
+        -16
+      ],
+      "id": "2a30d457-d6c0-4a92-85c5-6df8dc2de789",
+      "name": "Parse KPIs"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3.5-flash-lite",
+          "mode": "list",
+          "cachedResultName": "models/gemini-3.5-flash-lite"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=You are an FP&A analyst. Write a short management commentary for {{ $json.kpis.company }} for the period ending {{ $json.kpis.as_of_date }}.\n\nRules:\n- Use ONLY the numbers in the JSON below. Do not calculate new numbers. Do not invent anything.\n- Write exactly 5 bullet points: 1) profit, 2) receivables, 3) payables, 4) cash, 5) the main risk and one action.\n- Each bullet is maximum 2 sentences. Plain, simple English.\n- Write money with £, a thousands comma and 2 decimals (example: £4,717.60). Do not change the value. Write percentages with the % sign.\n- Output only the bullets. Each bullet starts with \"- \". No headings, no bold, no markdown.\n\nJSON:\n{{ JSON.stringify($json.kpis, null, 2) }}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "9582d6b8-22c3-4c57-b35a-a0d4e0a30f92",
+      "name": "Write commentary",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EZD2CeXZCn31nWMM",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const kpis = $('Parse KPIs').first().json.kpis;\nconst res = $input.first().json;\n\n// Gemini can split the answer into several parts, so join all of them\nconst parts = (res.content && res.content.parts) ? res.content.parts : [];\nconst text = parts.map(p => p.text || '').join('').trim();\nif (!text) throw new Error('Gemini returned no text');\n\nconst esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n\nconst bullets = text\n  .split('\\n')\n  .map(l => l.trim())\n  .filter(l => l.startsWith('- '))\n  .map(l => `<li style=\"margin-bottom:10px;\">${esc(l.slice(2))}</li>`)\n  .join('');\n\nif (!bullets) throw new Error('No bullet points found in Gemini text');\n\nconst html = `\n<div style=\"font-family:Arial,sans-serif;max-width:640px;color:#222;\">\n  <h2 style=\"margin-bottom:4px;\">Management Report</h2>\n  <p style=\"color:#666;margin-top:0;\">${esc(kpis.company)} · period ending ${esc(kpis.as_of_date)}</p>\n  <ul style=\"padding-left:20px;line-height:1.5;\">${bullets}</ul>\n  <hr style=\"border:none;border-top:1px solid #ddd;\">\n  <p style=\"font-size:12px;color:#888;\">\n    Numbers are calculated by Python and tested against an answer key.\n    The commentary is written by AI (Gemini) using only those numbers.\n  </p>\n</div>`;\n\nreturn [{\n  json: {\n    subject: `Management Report - ${kpis.company} - ${kpis.as_of_date}`,\n    html\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        -16
+      ],
+      "id": "87a752a9-58f7-4a96-b850-c7ebbe056ac2",
+      "name": "Build email"
+    },
+    {
+      "parameters": {
+        "sendTo": "irinovautomation@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        384,
+        -16
+      ],
+      "id": "9a1a642d-4bb5-4da3-b3a0-a3a7e0df82cd",
+      "name": "Send report",
+      "webhookId": "7650c669-902e-43d5-b756-22a43d8a10b9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "c7qoJ00nKoVX5X7C",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        176
+      ],
+      "id": "2c7e53e6-7080-40da-938e-6f78d7a4bcb4",
+      "name": "Schedule Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Read KPI file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read KPI file": {
+      "main": [
+        [
+          {
+            "node": "Parse KPIs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse KPIs": {
+      "main": [
+        [
+          {
+            "node": "Write commentary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write commentary": {
+      "main": [
+        [
+          {
+            "node": "Build email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build email": {
+      "main": [
+        [
+          {
+            "node": "Send report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read KPI file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "availableInMCP": false
+  },
+  "versionId": "c48589fb-941f-40f5-92ec-f4528014e806",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"
+  },
+  "nodeGroups": [],
+  "id": "ROf5ATlIlbyKqTRI",
+  "tags": []
+}
