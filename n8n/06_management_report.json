@@ -135,7 +135,7 @@
         176
       ],
       "id": "2c7e53e6-7080-40da-938e-6f78d7a4bcb4",
-      "name": "Schedule Trigger"
+      "name": "Every Monday 09:00"
     }
   ],
   "pinData": {},
@@ -195,7 +195,7 @@
         ]
       ]
     },
-    "Schedule Trigger": {
+    "Every Monday 09:00": {
       "main": [
         [
           {
@@ -216,7 +216,7 @@
     "executionTimeout": -1,
     "availableInMCP": false
   },
-  "versionId": "c48589fb-941f-40f5-92ec-f4528014e806",
+  "versionId": "6f65560a-c1c9-4a3a-911e-22a03db3e897",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "dc22cd830a83f4b1d09f8875a6e771d0b2a93d233705be15189c895562ef5ea1"
